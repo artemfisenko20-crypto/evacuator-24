@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C2632"/><stop offset="1" stop-color="#0B0F14"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="url(#g)"/>
+    <rect x="5" y="8" width="3" height="27" rx="1.5" fill="#E2372E"/>
+    <text x="35" y="42" text-anchor="middle" font-family="Oswald, 'Arial Narrow', Arial, sans-serif" font-weight="700" font-size="34" fill="#FFB020">24</text>
+    <g fill="#FFB020">
+      <polygon points="5,55 11,55 8,51 2,51"/><polygon points="19,55 25,55 22,51 16,51"/>
+      <polygon points="33,55 39,55 36,51 30,51"/><polygon points="47,55 53,55 50,51 44,51"/>
+      <polygon points="61,55 67,55 64,51 58,51"/>
+    </g>
+  </g>
+</svg>

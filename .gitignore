@@ -1,0 +1,33 @@
+# Секреты и локальное окружение
+keys/
+.env
+.env.*
+*.pem
+*.key
+
+# Тяжёлые исходники, рабочие файлы и артефакты (хранятся локально)
+assets-src/
+model/
+ad/
+tools/skillfoxx/
+tools/site-qa/
+tools/_*
+tools/tripo_url*
+tools/*.txt
+tools/*.json
+tools/*.jpg
+tools/*.log
+
+# Зависимости и кеши
+site/node_modules/
+node_modules/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# ОС и редакторы
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
