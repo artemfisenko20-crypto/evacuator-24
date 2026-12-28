@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artemfisenko20-crypto.github.io/evacuator-24/sitemap.xml
