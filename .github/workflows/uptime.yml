@@ -1,0 +1,74 @@
+name: Uptime watchdog
+
+on:
+  schedule:
+    # every 15 minutes (GitHub may delay scheduled runs under load)
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: 'Только для проверки: primary, mirror или all — бот создаст issue и упадёт; следующий обычный запуск закроет issue'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: uptime-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check public sites
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIMULATE: ${{ inputs.simulate }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/uptime_check.py
+
+      - name: Commit heartbeat and status
+        if: always() && steps.check.outcome != 'skipped'
+        env:
+          CHECK_CHANGED: ${{ steps.check.outputs.changed }}
+          CHECK_STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add monitor
+          if git diff --cached --quiet; then
+            echo "No monitor changes staged"
+            exit 0
+          fi
+          # status.json contains a per-run timestamp; commit it only when the
+          # state changed or when the daily heartbeat is updated (keeps the
+          # repository active so GitHub does not disable the schedule).
+          if git diff --cached --quiet -- monitor/heartbeat.txt && [ "${CHECK_CHANGED}" != "true" ]; then
+            echo "Only per-run timestamps changed; not committing"
+            exit 0
+          fi
+          git commit -m "chore(monitor): ${CHECK_STATUS:-unknown} $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Fail the run when a site is not fully up
+        if: always()
+        env:
+          CHECK_STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          if [ "${CHECK_STATUS}" = "up" ]; then
+            echo "Both sites are up."
+            exit 0
+          fi
+          echo "::error::Uptime watchdog: status=${CHECK_STATUS:-unknown}. See the issue labelled 'uptime' in this repository."
+          exit 1
