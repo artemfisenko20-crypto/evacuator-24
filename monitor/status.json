@@ -1,13 +1,13 @@
 {
  "status": "up",
  "failing": [],
- "checked_at": "2027-01-01T04:08:06Z",
+ "checked_at": "2027-01-02T01:44:22Z",
  "open_issue": null,
  "sites": {
   "primary": {
    "url": "https://artemfisenko20-crypto.github.io/evacuator-24/",
    "ok": true,
-   "latency_ms": 676,
+   "latency_ms": 1396,
    "glb_bytes": 16155408,
    "bundle_bytes": 666510,
    "home_bytes": 25510,
@@ -17,7 +17,7 @@
   "mirror": {
    "url": "https://evacuator-24.surge.sh/",
    "ok": true,
-   "latency_ms": 1047,
+   "latency_ms": 1246,
    "glb_bytes": 16155408,
    "bundle_bytes": 666510,
    "home_bytes": 25447,
